@@ -1,0 +1,22 @@
+.dependencies.groovy
+[source,groovy]
+----
+resolve {
+    repositories {
+        maven {
+            name "repo"
+            url "http://url:8081/nexus/content/repositories/1/"
+            login System.getenv("NEXUS_LOGIN")
+            password System.getenv("NEXUS_PASSWORD")
+        }
+    }
+
+    dependencies {
+        artifact {
+            id "group:name:classifier:version"
+            transitive false
+            exclude(["com.google.code.gson:gson:jar:X"])
+        }
+    }
+}
+----
